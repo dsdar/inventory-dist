@@ -1,0 +1,63 @@
+{
+  "manifest_schema": 1,
+  "project": "application",
+  "version": "2.4.1",
+  "released": "2026-11-29T23:05:39Z",
+  "git_commit": "5bc1095b0d469d3229e8d0f8613728152297b5f8",
+  "update": {
+    "type": "recommended"
+  },
+  "requires": {
+    "contract": ">=0.7.0 <0.10.0",
+    "infrastructure": "0.2.0-beta.7"
+  },
+  "database": {
+    "scripts": {
+      "TABLES_SYSTEM.sql": "2.0.0",
+      "TABLES_SECURITY.sql": "2.0.0",
+      "TABLES_REF.sql": "2.0.0",
+      "TABLES_MEDIA.sql": "2.0.0",
+      "TABLES_PLACE.sql": "2.0.0",
+      "TABLES_VENDOR.sql": "2.0.0",
+      "TABLES_ITEM.sql": "2.0.0",
+      "TABLES_LOG.sql": "2.0.0",
+      "TABLES_IDENTIFY.sql": "2.0.0",
+      "TABLES_AI.sql": "2.0.0",
+      "TABLES_MACHINE.sql": "2.0.0",
+      "TABLES_UPGRADE.sql": "2.0.0",
+      "TABLES_KEYS.sql": "2.0.0",
+      "TABLE_SEED.sql": "2.0.0",
+      "TABLE_MACHINE_SEED.sql": "2.0.0",
+      "SYSTEM.sql": "2.0.0",
+      "SECURITY.sql": "2.0.0",
+      "PLACE.sql": "2.1.0",
+      "MEDIA.sql": "2.0.0",
+      "IDENTIFY.sql": "2.0.0",
+      "AI.sql": "2.0.0",
+      "ITEM.sql": "2.3.1",
+      "VENDOR.sql": "2.0.0",
+      "MACHINE.sql": "2.0.0",
+      "LOG.sql": "2.0.0",
+      "EXAMPLE.sql": "2.0.0",
+      "TABLES_AUTO.sql": "2.0.0",
+      "TABLE_AUTO_SEED.sql": "2.0.0",
+      "AUTO.sql": "2.0.0"
+    }
+  },
+  "components": [
+    {
+      "name": "api",
+      "kind": "image",
+      "version": "2.4.1",
+      "image": "ghcr.io/dsdar/inventory-dist/api",
+      "digest": "sha256:c05a10a89505d4e94833cd94be0dde789052385b77c903467f44bf00748003e7"
+    },
+    {
+      "name": "web",
+      "kind": "image",
+      "version": "2.4.1",
+      "image": "ghcr.io/dsdar/inventory-dist/web",
+      "digest": "sha256:416b5bfc9f45795dfd427c468ace553b7a83fc8b7dc32bfab6dd5cd06977ad0f"
+    }
+  ]
+}
