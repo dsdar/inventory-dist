@@ -1,7 +1,7 @@
 {
   "index_schema": 1,
   "channel": "beta",
-  "generated": "2026-11-30T15:44:59Z",
+  "generated": "2026-11-30T16:36:56Z",
   "infrastructure": {
     "latest": "0.2.0-beta.7",
     "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.7/manifest.json",
@@ -10,9 +10,9 @@
     "minimum_supported": "0.1.0-beta.1"
   },
   "application": {
-    "latest": "2.5.0",
-    "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.5.0/manifest.json",
-    "manifest_sha256": "042a8bacba55f2e81b1e5fb9186befb5211a6c4013b7f09a9e77b4954793242b",
+    "latest": "2.6.0",
+    "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.6.0/manifest.json",
+    "manifest_sha256": "4c7236768dd96719bce0599446c6ca909346dd43c7c3bb87312fb95e24ef3d46",
     "minimum_secure": "0.1.0-beta.1",
     "minimum_supported": "2.0.0"
   },
@@ -24,9 +24,9 @@
         "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
       },
       "application": {
-        "latest": "2.5.0",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.5.0/manifest.json",
-        "manifest_sha256": "042a8bacba55f2e81b1e5fb9186befb5211a6c4013b7f09a9e77b4954793242b"
+        "latest": "2.6.0",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.6.0/manifest.json",
+        "manifest_sha256": "4c7236768dd96719bce0599446c6ca909346dd43c7c3bb87312fb95e24ef3d46"
       }
     },
     "pi4": {
@@ -36,9 +36,9 @@
         "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
       },
       "application": {
-        "latest": "2.5.0",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.5.0/manifest.json",
-        "manifest_sha256": "042a8bacba55f2e81b1e5fb9186befb5211a6c4013b7f09a9e77b4954793242b"
+        "latest": "2.6.0",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.6.0/manifest.json",
+        "manifest_sha256": "4c7236768dd96719bce0599446c6ca909346dd43c7c3bb87312fb95e24ef3d46"
       }
     },
     "pi5": {
@@ -48,9 +48,9 @@
         "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
       },
       "application": {
-        "latest": "2.5.0",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.5.0/manifest.json",
-        "manifest_sha256": "042a8bacba55f2e81b1e5fb9186befb5211a6c4013b7f09a9e77b4954793242b"
+        "latest": "2.6.0",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.6.0/manifest.json",
+        "manifest_sha256": "4c7236768dd96719bce0599446c6ca909346dd43c7c3bb87312fb95e24ef3d46"
       }
     }
   }
