@@ -1,11 +1,11 @@
 {
   "index_schema": 1,
   "channel": "beta",
-  "generated": "2026-11-30T16:36:56Z",
+  "generated": "2026-12-01T19:15:13Z",
   "infrastructure": {
-    "latest": "0.2.0-beta.7",
-    "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.7/manifest.json",
-    "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db",
+    "latest": "0.2.0-beta.8",
+    "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.8/manifest.json",
+    "manifest_sha256": "0009906e25cb1d822fb3422aa8eca199ea979d83ec0f2a75ee0522af23999d91",
     "minimum_secure": "0.1.0-beta.1",
     "minimum_supported": "0.1.0-beta.1"
   },
@@ -19,9 +19,9 @@
   "models": {
     "pi3": {
       "infrastructure": {
-        "latest": "0.2.0-beta.7",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.7/manifest.json",
-        "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
+        "latest": "0.2.0-beta.8",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.8/manifest.json",
+        "manifest_sha256": "0009906e25cb1d822fb3422aa8eca199ea979d83ec0f2a75ee0522af23999d91"
       },
       "application": {
         "latest": "2.6.0",
@@ -31,9 +31,9 @@
     },
     "pi4": {
       "infrastructure": {
-        "latest": "0.2.0-beta.7",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.7/manifest.json",
-        "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
+        "latest": "0.2.0-beta.8",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.8/manifest.json",
+        "manifest_sha256": "0009906e25cb1d822fb3422aa8eca199ea979d83ec0f2a75ee0522af23999d91"
       },
       "application": {
         "latest": "2.6.0",
@@ -43,9 +43,9 @@
     },
     "pi5": {
       "infrastructure": {
-        "latest": "0.2.0-beta.7",
-        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.7/manifest.json",
-        "manifest_sha256": "db575492038cc001a39f230be6c84edfe41109481822ab7afd68029cff7c82db"
+        "latest": "0.2.0-beta.8",
+        "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.8/manifest.json",
+        "manifest_sha256": "0009906e25cb1d822fb3422aa8eca199ea979d83ec0f2a75ee0522af23999d91"
       },
       "application": {
         "latest": "2.6.0",
