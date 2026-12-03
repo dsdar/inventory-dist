@@ -1,6 +1,6 @@
 {
   "index_schema": 1,
-  "generated": "2026-12-03T17:51:15Z",
+  "generated": "2026-12-03T19:42:37Z",
   "releases": [
     {
       "project": "application",
@@ -698,7 +698,7 @@
         "stable",
         "beta"
       ],
-      "status": "current",
+      "status": "supported",
       "pi_models": [
         "pi3",
         "pi4",
@@ -707,6 +707,23 @@
       "published": "2026-12-03T17:51:15Z",
       "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.12.0/manifest.json",
       "manifest_sha256": "bfe3ffac87b5f6dd0bf0e691cb64781a67eb44fa92052e6bfd61433a247b7afa"
+    },
+    {
+      "project": "application",
+      "version": "2.13.0",
+      "channels": [
+        "stable",
+        "beta"
+      ],
+      "status": "current",
+      "pi_models": [
+        "pi3",
+        "pi4",
+        "pi5"
+      ],
+      "published": "2026-12-03T19:42:37Z",
+      "manifest_url": "https://dsdar.github.io/inventory-dist/app/2.13.0/manifest.json",
+      "manifest_sha256": "89a942a4246b24573f9fb107caa45084be7a09ce7a9e26335e4a8ab469c2415f"
     },
     {
       "project": "infrastructure",
