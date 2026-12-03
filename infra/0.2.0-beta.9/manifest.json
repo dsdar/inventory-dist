@@ -1,0 +1,67 @@
+{
+  "manifest_schema": 1,
+  "project": "infrastructure",
+  "version": "0.2.0-beta.9",
+  "released": "2026-12-03T21:22:27Z",
+  "git_commit": "70330cf1c83813941dad98c86a9c7f10b15d8fc5",
+  "update": {
+    "type": "recommended"
+  },
+  "provides": {
+    "contract": ">=0.3.0 <0.11.0"
+  },
+  "supports": {
+    "hardware": [
+      "pi3b",
+      "pi3b+",
+      "pi4b"
+    ],
+    "os": [
+      {
+        "id": "debian",
+        "codename": "bookworm",
+        "arch": "arm64"
+      },
+      {
+        "id": "debian",
+        "codename": "trixie",
+        "arch": "arm64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "bootstrap",
+      "kind": "asset",
+      "version": "0.2.0-beta.9",
+      "url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.9/bootstrap.sh",
+      "sha256": "e3de3667e2e60f11dda8a52b2ae8a69cd0d97cace19e61b42fe526cf72fbcf24"
+    },
+    {
+      "name": "ansible-bundle",
+      "kind": "asset",
+      "version": "0.2.0-beta.9",
+      "url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.9/ansible-bundle.tar.gz",
+      "sha256": "4c6eba27181f57b73cad2d9879159c52c8b07a672e1e8237d245c3a3d5406993"
+    },
+    {
+      "name": "node-agent",
+      "kind": "image",
+      "version": "0.2.0-beta.9",
+      "image": "ghcr.io/dsdar/inventory-dist/node-agent",
+      "digest": "sha256:fe8a67b7f65ac2bd8dcfa397a68549a8429d6a449d22e59a591e254c3982fdc6"
+    },
+    {
+      "name": "mysql",
+      "kind": "image",
+      "version": "8.4.13.1",
+      "image": "mysql",
+      "digest": "sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5"
+    },
+    {
+      "name": "docker-engine",
+      "kind": "pinned",
+      "version": "29.9.2"
+    }
+  ]
+}
