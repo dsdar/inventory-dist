@@ -1,7 +1,7 @@
 {
   "index_schema": 1,
   "channel": "beta",
-  "generated": "2026-12-16T22:41:29Z",
+  "generated": "2026-12-16T22:42:18Z",
   "infrastructure": {
     "latest": "0.2.0-beta.22",
     "manifest_url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.22/manifest.json",
