@@ -26,14 +26,14 @@
   "os_list": [
     {
       "name": "Home Inventory (Pi 3 / Pi 4)",
-      "description": "Home Inventory setup image 0.1.0-beta.19. Sets itself up from a phone: dsdar.github.io/inventory-dist/setup.html",
+      "description": "Home Inventory Image 0.1.0-beta.20. Sets itself up from a phone: dsdar.github.io/inventory-dist/setup.html",
       "icon": "https://downloads.raspberrypi.com/imager/icons/RPi_4.png",
-      "url": "https://github.com/dsdar/inventory-dist/releases/download/image-v0.1.0-beta.19/home-inventory-pi3-0.1.0-beta.19.img.xz",
+      "url": "https://github.com/dsdar/inventory-dist/releases/download/image-v0.1.0-beta.20/home-inventory-pi3-0.1.0-beta.20.img.xz",
       "extract_size": 3078619136,
-      "extract_sha256": "24e4c57996fa37783c4ae3b763bc1beb67fc67c962040e40888593adcefc4b71",
-      "image_download_size": 618773600,
-      "image_download_sha256": "9caee546f0d4493cc9e5eb8c9391599a590f2d84aa63e093b779d19ea2293555",
-      "release_date": "2026-12-15",
+      "extract_sha256": "34fd7cef6d9891015dfbecf261826c6c7f8c94377742c99b6d00b039e6a67aa2",
+      "image_download_size": 619736004,
+      "image_download_sha256": "9d3d53d6c44b0edc6fb740679688c987befd1192693784f914c80505404ac0d1",
+      "release_date": "2026-12-16",
       "devices": [
         "pi3-64bit",
         "pi4-64bit"
