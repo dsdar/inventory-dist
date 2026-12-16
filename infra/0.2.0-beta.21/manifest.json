@@ -1,0 +1,74 @@
+{
+  "manifest_schema": 1,
+  "project": "infrastructure",
+  "version": "0.2.0-beta.21",
+  "released": "2026-12-16T13:36:37Z",
+  "git_commit": "f09993703f8c09953ef88a1832bc5245c0809718",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "The Pi looks for updates every 6 hours and tells the System page, with each release's notes.",
+      "Update now on the System page: the Pi backs up, installs the update and reports each step.",
+      "Older Pis on the network now show as answering in the list of other Pis.",
+      "Finds House Manager Pis on the network too, and asks every Pi for its model, versions and backup status.",
+      "The System page shows which Image this Pi was set up from, beside the App and Services versions."
+    ]
+  },
+  "provides": {
+    "contract": ">=0.3.0 <0.12.0"
+  },
+  "supports": {
+    "hardware": [
+      "pi3b",
+      "pi3b+",
+      "pi4b"
+    ],
+    "os": [
+      {
+        "id": "debian",
+        "codename": "bookworm",
+        "arch": "arm64"
+      },
+      {
+        "id": "debian",
+        "codename": "trixie",
+        "arch": "arm64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "bootstrap",
+      "kind": "asset",
+      "version": "0.2.0-beta.21",
+      "url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.21/bootstrap.sh",
+      "sha256": "e3de3667e2e60f11dda8a52b2ae8a69cd0d97cace19e61b42fe526cf72fbcf24"
+    },
+    {
+      "name": "ansible-bundle",
+      "kind": "asset",
+      "version": "0.2.0-beta.21",
+      "url": "https://dsdar.github.io/inventory-dist/infra/0.2.0-beta.21/ansible-bundle.tar.gz",
+      "sha256": "9b7697e26e0595b9a0f46a4178a5be38f88ad05b8753edaf57568f90b555d6fc"
+    },
+    {
+      "name": "node-agent",
+      "kind": "image",
+      "version": "0.2.0-beta.21",
+      "image": "ghcr.io/dsdar/inventory-dist/node-agent",
+      "digest": "sha256:06726b45e931f3cc861524a47dae20e9f725c7ec770c0dcc47bb98eb9beb3ce1"
+    },
+    {
+      "name": "mysql",
+      "kind": "image",
+      "version": "8.4.13.1",
+      "image": "mysql",
+      "digest": "sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac"
+    },
+    {
+      "name": "docker-engine",
+      "kind": "pinned",
+      "version": "29.9.2"
+    }
+  ]
+}
