@@ -1,0 +1,63 @@
+# Copied to dsdarhq/releases by image-release.yml (as .github/workflows/check-paths.yml); edit it in the Inventory
+# repository.
+#
+# Two products publish to this site with their own deploy keys (owner, 2026-12-17). GitHub can't limit a deploy key
+# to one folder, so this flags a release commit that writes outside its product's part of the site:
+#   - Management's commits ("Management ..." messages) may change only management/;
+#   - Inventory's commits ("Publish application|infrastructure|image ...", "Build image ...") may not change
+#     management/;
+#   - any other commit by the release bot is flagged too. Commits the owner makes by hand are not checked.
+# It catches mistakes; it is not a lock (a key that can write here can also change this file). A failed run emails
+# the owner; undo the commit with git revert.
+name: check-paths
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Each release commit stays in its product's folders
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -eu
+          if [ -z "${BEFORE//0/}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$AFTER -1"
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          bad=0
+          for c in $(git rev-list $range); do
+            author=$(git log -1 --format=%an "$c")
+            subject=$(git log -1 --format=%s "$c")
+            [ "$author" = "github-actions[bot]" ] || continue
+            files=$(git diff-tree --no-commit-id --name-only -r "$c")
+            case "$subject" in
+              Management*)
+                outside=$(printf '%s\n' "$files" | grep -v '^management/' || true)
+                if [ -n "$outside" ]; then
+                  echo "::error::$c ($subject) is a Management commit but changes files outside management/:"
+                  printf '  %s\n' $outside; bad=1
+                fi ;;
+              "Publish application "*|"Publish infrastructure "*|"Publish image "*|"Build image "*)
+                inside=$(printf '%s\n' "$files" | grep '^management/' || true)
+                if [ -n "$inside" ]; then
+                  echo "::error::$c ($subject) is an Inventory commit but changes management/:"
+                  printf '  %s\n' $inside; bad=1
+                fi ;;
+              *)
+                echo "::error::$c ($subject): a release-bot commit from neither product's release workflow"; bad=1 ;;
+            esac
+          done
+          [ "$bad" = 0 ] && echo "Every release commit stayed in its product's folders."
+          exit $bad
