@@ -1,0 +1,71 @@
+{
+  "manifest_schema": 1,
+  "project": "infrastructure",
+  "version": "0.2.0-beta.24",
+  "released": "2026-12-17T12:58:24Z",
+  "git_commit": "8a2be2f214d43d8dc8dadf9368467328b37a9d9a",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "One press of Update now installs everything: if a newer App or Services reaches the channel while an update runs, it is installed in the same run.",
+      "A second update request while one is running is ignored."
+    ]
+  },
+  "provides": {
+    "contract": ">=0.3.0 <0.12.0"
+  },
+  "supports": {
+    "hardware": [
+      "pi3b",
+      "pi3b+",
+      "pi4b"
+    ],
+    "os": [
+      {
+        "id": "debian",
+        "codename": "bookworm",
+        "arch": "arm64"
+      },
+      {
+        "id": "debian",
+        "codename": "trixie",
+        "arch": "arm64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "bootstrap",
+      "kind": "asset",
+      "version": "0.2.0-beta.24",
+      "url": "https://releases.dsdar.com/infra/0.2.0-beta.24/bootstrap.sh",
+      "sha256": "6bdaac9874d132184845dedd198d1ac06f631979bd3d81892d82fc6a18930ced"
+    },
+    {
+      "name": "ansible-bundle",
+      "kind": "asset",
+      "version": "0.2.0-beta.24",
+      "url": "https://releases.dsdar.com/infra/0.2.0-beta.24/ansible-bundle.tar.gz",
+      "sha256": "00c31648ce05584d975515019251b6b7c2fff1df14676632f09edd1e82dec51c"
+    },
+    {
+      "name": "node-agent",
+      "kind": "image",
+      "version": "0.2.0-beta.24",
+      "image": "ghcr.io/dsdarhq/inventory/node-agent",
+      "digest": "sha256:6a123f552ded8469db60ab0c3e3fa024d63b0b78258646df50003302c047a241"
+    },
+    {
+      "name": "mysql",
+      "kind": "image",
+      "version": "8.4.13.1",
+      "image": "mysql",
+      "digest": "sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac"
+    },
+    {
+      "name": "docker-engine",
+      "kind": "pinned",
+      "version": "29.9.2"
+    }
+  ]
+}
