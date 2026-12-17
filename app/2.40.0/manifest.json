@@ -1,0 +1,65 @@
+{
+  "manifest_schema": 1,
+  "project": "application",
+  "version": "2.40.0",
+  "released": "2026-12-17T02:40:24Z",
+  "git_commit": "9333aa9b8e415381001081e1de20a18ba31207f8",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "Other Pis on the System page: a Pi that's still installing shows which step it's on, for example \"Installing: step 6 of 8 \u00b7 Starting the database\"."
+    ]
+  },
+  "requires": {
+    "contract": ">=0.7.0 <0.12.0",
+    "infrastructure": "0.2.0-beta.7"
+  },
+  "database": {
+    "scripts": {
+      "TABLES_SYSTEM.sql": "2.0.0",
+      "TABLES_SECURITY.sql": "2.0.0",
+      "TABLES_REF.sql": "2.0.0",
+      "TABLES_MEDIA.sql": "2.0.0",
+      "TABLES_PLACE.sql": "2.1.0",
+      "TABLES_VENDOR.sql": "2.2.0",
+      "TABLES_ITEM.sql": "2.4.0",
+      "TABLES_LOG.sql": "2.0.0",
+      "TABLES_IDENTIFY.sql": "2.0.0",
+      "TABLES_AI.sql": "2.0.0",
+      "TABLES_MACHINE.sql": "2.1.0",
+      "TABLES_UPGRADE.sql": "2.3.0",
+      "TABLES_KEYS.sql": "2.3.0",
+      "TABLE_SEED.sql": "2.11.1",
+      "TABLE_MACHINE_SEED.sql": "2.1.0",
+      "SYSTEM.sql": "2.3.0",
+      "SECURITY.sql": "2.0.0",
+      "PLACE.sql": "2.12.0",
+      "MEDIA.sql": "2.0.0",
+      "IDENTIFY.sql": "2.0.0",
+      "AI.sql": "2.0.0",
+      "ITEM.sql": "2.12.0",
+      "ATTRIBUTE.sql": "2.1.1",
+      "VENDOR.sql": "2.3.0",
+      "MACHINE.sql": "2.4.0",
+      "LOG.sql": "2.0.0",
+      "REPORT.sql": "2.0.0",
+      "EXAMPLE.sql": "2.3.0"
+    }
+  },
+  "components": [
+    {
+      "name": "api",
+      "kind": "image",
+      "version": "2.40.0",
+      "image": "ghcr.io/dsdarhq/inventory/api",
+      "digest": "sha256:c925c4933fee11a7b9ad4ba579be717032a77e4307b8c040332eb4e8c002fa37"
+    },
+    {
+      "name": "web",
+      "kind": "image",
+      "version": "2.40.0",
+      "image": "ghcr.io/dsdarhq/inventory/web",
+      "digest": "sha256:8982caf1d7270e35dd83c8e00215ec5877cbbdf4a531084abc5463368f9b75d8"
+    }
+  ]
+}
