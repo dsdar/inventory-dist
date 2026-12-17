@@ -36,10 +36,28 @@ jobs:
           mkdir "$RUNNER_TEMP/kit"
           tar -xzf "image/$version/kit.tar.gz" -C "$RUNNER_TEMP/kit"
 
+      # The database program the newest Services pins, on the card so a new Pi skips the download (owner,
+      # 2026-12-17). Docker's containerd image store keeps the original layers, so the Pi's pull by digest
+      # finds them all (tried on a Pi 3, Docker 29). If anything here fails, the card is built without it.
+      - name: Database program for the card
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          manifest_url="$(curl -fsSL https://releases.dsdar.com/channel-beta.json | python3 -c 'import json, sys; print(json.load(sys.stdin)["infrastructure"]["manifest_url"])')"
+          ref="$(curl -fsSL "$manifest_url" | python3 -c 'import json, sys; c = [x for x in json.load(sys.stdin)["components"] if x["name"] == "mysql"][0]; print(c["image"] + "@" + c["digest"])')"
+          echo "database program: $ref"
+          echo '{"features": {"containerd-snapshotter": true}}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          docker pull --platform linux/arm64 "$ref"
+          docker save --platform linux/arm64 -o "$RUNNER_TEMP/mysql.oci.tar" "$ref"
+          ls -la "$RUNNER_TEMP/mysql.oci.tar"
+          echo "PRELOAD=$RUNNER_TEMP/mysql.oci.tar" >> "$GITHUB_ENV"
+
       - name: Build
         run: |
           for model in $MODELS; do
-            sudo bash "$RUNNER_TEMP/kit/image/build.sh" --model "$model" --version "$VERSION" --out "$RUNNER_TEMP/out"
+            sudo bash "$RUNNER_TEMP/kit/image/build.sh" --model "$model" --version "$VERSION" --out "$RUNNER_TEMP/out" \
+              ${PRELOAD:+--preload "$PRELOAD"}
           done
 
       - name: Publish the Release
