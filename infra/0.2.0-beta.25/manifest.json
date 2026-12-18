@@ -1,0 +1,71 @@
+{
+  "manifest_schema": 1,
+  "project": "infrastructure",
+  "version": "0.2.0-beta.25",
+  "released": "2026-12-18T13:55:29Z",
+  "git_commit": "61fe45d4ddb64a0dee9c7953bb3d2e391aa868cf",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "Ready for a second DSDAR product: the same Services can now set up a DSDAR Management Pi. Nothing changes on an Inventory Pi.",
+      "A Pi whose app has no database runs no database program and makes no backups."
+    ]
+  },
+  "provides": {
+    "contract": ">=0.3.0 <0.12.0"
+  },
+  "supports": {
+    "hardware": [
+      "pi3b",
+      "pi3b+",
+      "pi4b"
+    ],
+    "os": [
+      {
+        "id": "debian",
+        "codename": "bookworm",
+        "arch": "arm64"
+      },
+      {
+        "id": "debian",
+        "codename": "trixie",
+        "arch": "arm64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "bootstrap",
+      "kind": "asset",
+      "version": "0.2.0-beta.25",
+      "url": "https://releases.dsdar.com/infra/0.2.0-beta.25/bootstrap.sh",
+      "sha256": "37d88b4a952688290c6f7b2fc1597e2a12bcb88c1c8d3d5c48e2fa0ddce2a684"
+    },
+    {
+      "name": "ansible-bundle",
+      "kind": "asset",
+      "version": "0.2.0-beta.25",
+      "url": "https://releases.dsdar.com/infra/0.2.0-beta.25/ansible-bundle.tar.gz",
+      "sha256": "18dadbadf9e3accd9c1a9c3943877b49f95313f657619ed0c5be691005a2709c"
+    },
+    {
+      "name": "node-agent",
+      "kind": "image",
+      "version": "0.2.0-beta.25",
+      "image": "ghcr.io/dsdarhq/inventory/node-agent",
+      "digest": "sha256:b925086e8a6e36e2fb64ac7433cc0fbc432f1e05ed4bdc933729316bf588cb07"
+    },
+    {
+      "name": "mysql",
+      "kind": "image",
+      "version": "8.4.13.1",
+      "image": "mysql",
+      "digest": "sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac"
+    },
+    {
+      "name": "docker-engine",
+      "kind": "pinned",
+      "version": "29.9.2"
+    }
+  ]
+}
