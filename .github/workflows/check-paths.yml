@@ -4,7 +4,8 @@
 # Two products publish to this site with their own deploy keys (owner, 2026-12-17). GitHub can't limit a deploy key
 # to one folder, so this flags a release commit that writes outside its product's part of the site:
 #   - Management's commits ("Management ..." messages) may change only management/;
-#   - Inventory's commits ("Publish application|infrastructure|image|platform ...", "Build image ...") may not
+#   - Inventory's commits ("Publish application|infrastructure|image|platform ...", "Build image ...",
+#     "Promote ... to stable") may not
 #     change management/;
 #   - any other commit by the release bot is flagged too. Commits the owner makes by hand are not checked.
 # It catches mistakes; it is not a lock (a key that can write here can also change this file). A failed run emails
@@ -49,7 +50,7 @@ jobs:
                   echo "::error::$c ($subject) is a Management commit but changes files outside management/:"
                   printf '  %s\n' $outside; bad=1
                 fi ;;
-              "Publish application "*|"Publish infrastructure "*|"Publish image "*|"Publish platform "*|"Build image "*)
+              "Publish application "*|"Publish infrastructure "*|"Publish image "*|"Publish platform "*|"Build image "*|"Promote "*)
                 inside=$(printf '%s\n' "$files" | grep '^management/' || true)
                 if [ -n "$inside" ]; then
                   echo "::error::$c ($subject) is an Inventory commit but changes management/:"

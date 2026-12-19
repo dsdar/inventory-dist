@@ -1,7 +1,8 @@
 # Copied to dsdarhq/releases by image-release.yml; edit it in the Inventory repository.
 # Builds the card images from the kit that release pushed here, attaches them to a
 # Release on this public repository (they're too big for Pages), and adds them to
-# os-list.json, the list Raspberry Pi Imager reads.
+# os-list-beta.json, the list for test cards. A card reaches os-list.json, the list Raspberry Pi Imager shows
+# everyone, when it is promoted to stable (promote.yml in the Inventory repository; from 1.0).
 name: build-image
 
 on:
@@ -80,10 +81,10 @@ jobs:
           for info in "$RUNNER_TEMP"/out/*.json; do
             product=""; [ -f "$RUNNER_TEMP/kit/product.json" ] && product="--product $RUNNER_TEMP/kit/product.json"
             # shellcheck disable=SC2086
-            python3 "$RUNNER_TEMP/kit/image/make_oslist.py" --list os-list.json --info "$info" $product \
+            python3 "$RUNNER_TEMP/kit/image/make_oslist.py" --list os-list-beta.json --info "$info" $product \
               --url "https://github.com/$GITHUB_REPOSITORY/releases/download/image-v$VERSION"
           done
-          git add os-list.json
+          git add os-list-beta.json
           git commit -m "Publish image $VERSION"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
