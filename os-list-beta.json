@@ -1,0 +1,43 @@
+{
+  "imager": {
+    "devices": [
+      {
+        "name": "Raspberry Pi 3",
+        "tags": [
+          "pi3-64bit"
+        ],
+        "icon": "https://downloads.raspberrypi.com/imager/icons/RPi_3.png",
+        "description": "Raspberry Pi 3",
+        "matching_type": "inclusive",
+        "capabilities": []
+      },
+      {
+        "name": "Raspberry Pi 4",
+        "tags": [
+          "pi4-64bit"
+        ],
+        "icon": "https://downloads.raspberrypi.com/imager/icons/RPi_4.png",
+        "description": "Raspberry Pi 4",
+        "matching_type": "inclusive",
+        "capabilities": []
+      }
+    ]
+  },
+  "os_list": [
+    {
+      "name": "DSDAR Inventory (Pi 3 / Pi 4)",
+      "description": "DSDAR Inventory Image 1.0.0. Sets itself up from a phone: releases.dsdar.com/setup.html",
+      "icon": "https://downloads.raspberrypi.com/imager/icons/RPi_4.png",
+      "url": "https://github.com/dsdarhq/releases/releases/download/image-v1.0.0/home-inventory-pi3-1.0.0.img.xz",
+      "extract_size": 3424649216,
+      "extract_sha256": "98943458c3238112e47301b4b1002cfb53e2dbf9f1cb034516c5ca412de9d902",
+      "image_download_size": 843487856,
+      "image_download_sha256": "74cb8e72ce6bf735c584f2cd6a3418317b43e5688a22daa96b03b8587b8f964b",
+      "release_date": "2026-12-19",
+      "devices": [
+        "pi3-64bit",
+        "pi4-64bit"
+      ]
+    }
+  ]
+}
