@@ -1,0 +1,66 @@
+{
+  "manifest_schema": 1,
+  "project": "application",
+  "version": "2.41.0",
+  "released": "2026-12-19T01:05:30Z",
+  "git_commit": "92d902f086c947d8d22626f04eed927a916a987e",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "The System page shows where updates come from: Stable (releases tested first) or Beta (each release as soon as it's out). Change switches it.",
+      "When this Pi runs newer releases than its channel has yet, the page says so and offers no update until the channel catches up."
+    ]
+  },
+  "requires": {
+    "contract": ">=0.7.0 <0.17.0",
+    "infrastructure": "0.2.0-beta.7"
+  },
+  "database": {
+    "scripts": {
+      "TABLES_SYSTEM.sql": "2.0.0",
+      "TABLES_SECURITY.sql": "2.0.0",
+      "TABLES_REF.sql": "2.0.0",
+      "TABLES_MEDIA.sql": "2.0.0",
+      "TABLES_PLACE.sql": "2.1.0",
+      "TABLES_VENDOR.sql": "2.2.0",
+      "TABLES_ITEM.sql": "2.4.0",
+      "TABLES_LOG.sql": "2.0.0",
+      "TABLES_IDENTIFY.sql": "2.0.0",
+      "TABLES_AI.sql": "2.0.0",
+      "TABLES_MACHINE.sql": "2.1.0",
+      "TABLES_UPGRADE.sql": "2.3.0",
+      "TABLES_KEYS.sql": "2.3.0",
+      "TABLE_SEED.sql": "2.11.1",
+      "TABLE_MACHINE_SEED.sql": "2.1.0",
+      "SYSTEM.sql": "2.3.0",
+      "SECURITY.sql": "2.0.0",
+      "PLACE.sql": "2.12.0",
+      "MEDIA.sql": "2.0.0",
+      "IDENTIFY.sql": "2.0.0",
+      "AI.sql": "2.0.0",
+      "ITEM.sql": "2.12.0",
+      "ATTRIBUTE.sql": "2.1.1",
+      "VENDOR.sql": "2.3.0",
+      "MACHINE.sql": "2.4.0",
+      "LOG.sql": "2.0.0",
+      "REPORT.sql": "2.0.0",
+      "EXAMPLE.sql": "2.3.0"
+    }
+  },
+  "components": [
+    {
+      "name": "api",
+      "kind": "image",
+      "version": "2.41.0",
+      "image": "ghcr.io/dsdarhq/inventory/api",
+      "digest": "sha256:2d6186039550549d15d8ac7901d901875d1d81d095cc361bc3ca13ffd7f9945d"
+    },
+    {
+      "name": "web",
+      "kind": "image",
+      "version": "2.41.0",
+      "image": "ghcr.io/dsdarhq/inventory/web",
+      "digest": "sha256:5c3427858d7dcdfbcab54bbf00c4e3dd645cc17717ce8470cd69e5dce42159e8"
+    }
+  ]
+}
