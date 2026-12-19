@@ -1,0 +1,74 @@
+{
+  "manifest_schema": 1,
+  "project": "infrastructure",
+  "version": "1.0.0",
+  "released": "2026-12-19T00:51:01Z",
+  "git_commit": "92d902f086c947d8d22626f04eed927a916a987e",
+  "update": {
+    "type": "recommended",
+    "notes": [
+      "Version 1.0: the first release for every home. Version numbers no longer say \"beta\".",
+      "Two update channels. Stable gets a release only after it was tested on a beta Pi; beta gets each release first, for a test Pi. Home Pis follow stable.",
+      "Change the channel on the System page (Updates come from), or on the Pi with inventoryctl channel.",
+      "A Pi never goes back to an older release. Moved to stable, it keeps what it has until stable catches up.",
+      "New cards follow stable. A test card can be marked for beta."
+    ]
+  },
+  "provides": {
+    "contract": ">=0.3.0 <0.17.0"
+  },
+  "supports": {
+    "hardware": [
+      "pi3b",
+      "pi3b+",
+      "pi4b"
+    ],
+    "os": [
+      {
+        "id": "debian",
+        "codename": "bookworm",
+        "arch": "arm64"
+      },
+      {
+        "id": "debian",
+        "codename": "trixie",
+        "arch": "arm64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "bootstrap",
+      "kind": "asset",
+      "version": "1.0.0",
+      "url": "https://releases.dsdar.com/infra/1.0.0/bootstrap.sh",
+      "sha256": "37d88b4a952688290c6f7b2fc1597e2a12bcb88c1c8d3d5c48e2fa0ddce2a684"
+    },
+    {
+      "name": "ansible-bundle",
+      "kind": "asset",
+      "version": "1.0.0",
+      "url": "https://releases.dsdar.com/infra/1.0.0/ansible-bundle.tar.gz",
+      "sha256": "e2888f43b6088a24f2c78f0ecfe50fbdfa49e803c36d9358277998e495099050"
+    },
+    {
+      "name": "node-agent",
+      "kind": "image",
+      "version": "1.0.0",
+      "image": "ghcr.io/dsdarhq/inventory/node-agent",
+      "digest": "sha256:3acf231951b79611afc71aa811c87e6e87f845d53b598106dfa57c7c3eba0cd9"
+    },
+    {
+      "name": "mysql",
+      "kind": "image",
+      "version": "8.4.13.1",
+      "image": "mysql",
+      "digest": "sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac"
+    },
+    {
+      "name": "docker-engine",
+      "kind": "pinned",
+      "version": "29.9.2"
+    }
+  ]
+}
